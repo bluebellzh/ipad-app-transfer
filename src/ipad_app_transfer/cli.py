@@ -271,7 +271,7 @@ def parser() -> argparse.ArgumentParser:
         return command
 
     def sources(command, choose_apps=True):
-        command.add_argument("source", nargs="+", type=Path, help="export folder or .imazingapp package")
+        command.add_argument("source", nargs="+", type=Path, help="folder made by export")
         if choose_apps:
             command.add_argument("--app", action="append", default=[], metavar="BUNDLE_ID", help="only this app")
 
@@ -295,7 +295,7 @@ def parser() -> argparse.ArgumentParser:
         command.add_argument("--dry-run", action="store_true", help="do everything except write to the device")
 
     target(add("list", cmd_list, "List connected devices and their apps"))
-    sources(add("inspect", cmd_inspect, "Show what an export or package contains"), choose_apps=False)
+    sources(add("inspect", cmd_inspect, "Show what an export contains"), choose_apps=False)
 
     command = add("check", cmd_check, "Check that a device is ready to receive app data")
     sources(command), target(command), older(command)

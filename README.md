@@ -4,7 +4,7 @@
 
 Move the data of individual apps (saves, settings, documents) from one iPad or iPhone to another, on a Mac. It does not replace the whole device the way a normal backup restore does.
 
-It reads app data from a connected device, or from an `.imazingapp` package, and writes it to the target through Apple's backup and restore service. Then it reads the data back and compares every file.
+It exports app data from one connected device and writes it to the target through Apple's backup and restore service. Then it reads the data back and compares every file.
 
 > **This is not an Apple-supported use of restore.** It may stop working after a system update. Back up the target device before you use it.
 
@@ -47,10 +47,10 @@ ipad-app-transfer restore game-export
 ipad-app-transfer verify game-export
 ```
 
-`inspect`, `check`, `restore` and `verify` also accept `.imazingapp` files, and several sources at once:
+`inspect` shows what an export contains. `inspect`, `check`, `restore` and `verify` accept several exports at once:
 
 ```sh
-ipad-app-transfer restore First.imazingapp Second.imazingapp
+ipad-app-transfer restore first-export second-export
 ```
 
 `restore --dry-run` does everything except write to the device.
@@ -84,7 +84,7 @@ Everything stays on your Mac. Exports and safety copies are **not encrypted** an
 
 | | Status |
 |---|---|
-| `.imazingapp` to an iPad mini on iPadOS 27.3.1, four apps, with the scripts this tool grew from | Worked, every file verified |
+| Writing previously saved data of four apps to an iPad mini on iPadOS 27.3.1, with the scripts this tool grew from | Worked, every file verified |
 | Building and comparing, on the real data from that restore | Same restore index as the scripts, same comparison result |
 | All steps against made-up backups | Automated tests |
 | `list` and `check` on a real device | Work |
@@ -112,10 +112,10 @@ uv run ruff check .
 How it works:
 
 1. `device.py` streams a backup of the device and keeps only the chosen apps.
-2. `appdata.py` reads that export, or a package, into one common form.
+2. `appdata.py` reads that export.
 3. `builder.py` makes a partial backup from it, using the target's own backup as the template.
 4. `compare.py` compares the data read back. The system rewrites SQLite databases when it backs up, so those are compared by content.
 
 ## License
 
-GPL-3.0-or-later. Built on [pymobiledevice3](https://github.com/doronz88/pymobiledevice3), which uses the same license. Not affiliated with Apple or iMazing.
+GPL-3.0-or-later. Built on [pymobiledevice3](https://github.com/doronz88/pymobiledevice3), which uses the same license. Not affiliated with Apple.

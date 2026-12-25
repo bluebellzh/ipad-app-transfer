@@ -4,7 +4,7 @@
 
 在 Mac 上，把**单个 App 的数据**（存档、设置、文档）从一台 iPad 或 iPhone 搬到另一台，不必像普通备份恢复那样覆盖整台设备。
 
-数据可以来自连接的设备，也可以来自 `.imazingapp` 文件。工具通过苹果的备份恢复服务写入目标设备，再读回来逐个文件比对。
+工具从一台连接的设备导出 App 数据，通过苹果的备份恢复服务写入目标设备，再读回来逐个文件比对。
 
 > **这不是苹果官方支持的用法**，系统更新后可能失效。使用前请先备份目标设备。
 
@@ -47,7 +47,7 @@ ipad-app-transfer restore game-export
 ipad-app-transfer verify game-export
 ```
 
-`inspect`、`check`、`restore` 和 `verify` 也支持 `.imazingapp` 文件，可以一次给多个。`restore --dry-run` 会走完准备流程，但不写入设备。
+`inspect` 可以查看导出里有什么。`inspect`、`check`、`restore` 和 `verify` 可以一次给多个导出文件夹。`restore --dry-run` 会走完准备流程，但不写入设备。
 
 ### 写入前后要做的事
 
@@ -72,7 +72,7 @@ ipad-app-transfer verify game-export
 
 | | 状态 |
 |---|---|
-| 用本工具的前身脚本，把 4 个 App 的 `.imazingapp` 写入 iPad mini（iPadOS 27.3.1） | 成功，文件全部核对 |
+| 用本工具的前身脚本，把 4 个 App 事先保存的数据写入 iPad mini（iPadOS 27.3.1） | 成功，文件全部核对 |
 | 用那次的真实数据做转换和比对 | 生成的索引与前身脚本相同，比对结果一致 |
 | 全部步骤（使用模拟备份） | 有自动测试 |
 | 在真机上运行 `list` 和 `check` | 正常 |
@@ -91,4 +91,4 @@ ipad-app-transfer verify game-export
 
 ## 许可证
 
-GPL-3.0-or-later。基于 [pymobiledevice3](https://github.com/doronz88/pymobiledevice3)。与 Apple 和 iMazing 无关。
+GPL-3.0-or-later。基于 [pymobiledevice3](https://github.com/doronz88/pymobiledevice3)。与 Apple 无关。
