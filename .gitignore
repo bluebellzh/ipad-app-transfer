@@ -1,0 +1,16 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.DS_Store
+
+# App data is private: never commit it
+*.imazingapp
+exports/
+safety/
+Manifest.db*
+Manifest.plist
+transfer.json
